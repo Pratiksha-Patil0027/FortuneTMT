@@ -1,3 +1,4 @@
+com\fortune\base\OutboundTaskBaseClass$2.class
 com\fortune\retryanalyzer\Retry.class
 com\fortune\base\BaseClass$1.class
 com\fortune\OutboundTask\TaskTypeManager.class
@@ -8,6 +9,8 @@ com\fortune\OutboundTask\IncomingMissCallTask.class
 com\fortune\OutboundTask\WelcomeCallTask.class
 com\fortune\base\BaseClass.class
 com\fortune\base\BaseClass$2.class
+com\fortune\base\OutboundTaskBaseClass$1.class
 com\fortune\OutboundTask\ClaimVerificationTask.class
+com\fortune\base\OutboundTaskBaseClass.class
 com\fortune\listeners\MyListerners.class
 com\fortune\OutboundTask\TestCaseTracker.class

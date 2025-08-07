@@ -12,27 +12,27 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
+public class DialerLoginPage extends BasePage {
+	public DialerLoginPage(WebDriver driver) {
 
+		super(driver);
 
-public class DialerLoginPage extends BasePage{
-	public DialerLoginPage(WebDriver driver)
-	{
-		
-			super(driver);
-		
-	}	
+	}
 
-	public void phoneLogin(String url,String phoneLogin, String phonePass) throws InterruptedException {
+	public void phoneLogin(String url, String phoneLogin, String phonePass) throws InterruptedException {
 		driver.switchTo().newWindow(WindowType.TAB);
 		driver.navigate().to(url);
 		driver.manage().window().maximize();
 		Thread.sleep(5000);
-//		driver.findElement(By.xpath("//a[text()=\"Agent Login\"]")).click(); // click on Agent Login
-//		String expectedResult = "phone login";
-//		String actualResult = driver.findElement(By.className("sh_text_white")).getText();
-//		System.out.println(actualResult);
-//		Assert.assertEquals(actualResult, expectedResult, "Not Land on Phone Login page...!");
-//		System.out.println("Successfully Landing on Phone Login Page");
+		// driver.findElement(By.xpath("//a[text()=\"Agent Login\"]")).click(); // click
+		// on Agent Login
+		// String expectedResult = "phone login";
+		// String actualResult =
+		// driver.findElement(By.className("sh_text_white")).getText();
+		// System.out.println(actualResult);
+		// Assert.assertEquals(actualResult, expectedResult, "Not Land on Phone Login
+		// page...!");
+		// System.out.println("Successfully Landing on Phone Login Page");
 		driver.findElement(By.name("phone_login")).sendKeys(phoneLogin);
 		driver.findElement(By.name("phone_pass")).sendKeys(phonePass);
 		driver.findElement(By.id("login_sub")).click();
@@ -74,15 +74,15 @@ public class DialerLoginPage extends BasePage{
 
 	public void agentLoginController() throws InterruptedException {
 		Thread.sleep(5000);
-		
+
 		WebElement anotherliveAgentLogin = driver
 				.findElement(By.xpath("//span[@id=\"DeactivateDOlDSessioNSpan\"]/table/tbody/tr/td/font"));
-		
+
 		WebElement outboundActivationElement = driver
 				.findElement(By.xpath("//font[text()=\"CLOSER INBOUND GROUP SELECTION\"]")); // get element to verify
 																								// successfuly navigate
-																						// to agent screen or
-																								// not
+		// to agent screen or
+		// not
 
 		if (anotherliveAgentLogin.isDisplayed()) {
 			waitVisibilityOf(anotherliveAgentLogin);
@@ -123,64 +123,57 @@ public class DialerLoginPage extends BasePage{
 
 	}
 
-	public void checkErrorToast() throws InterruptedException
-	  { 
+	public void checkErrorToast() throws InterruptedException {
 		OutboundTelecallingPage telePage = new OutboundTelecallingPage(driver);
-		OutBoundTaskPage outboundPage =new OutBoundTaskPage(driver);
-	     By toastErrorElement=By.xpath("//div[@class=\"Toastify\"]/div/div/div[1]/div[2]");
-		  WebDriverWait wait= new WebDriverWait(driver, Duration.ofSeconds(30));
-		  wait.until(ExpectedConditions.visibilityOfElementLocated(toastErrorElement));
-			 String toastErrorMsg=driver.findElement(toastErrorElement).getText();
-			
-			   System.out.println(toastErrorMsg);
-			   wait.until(ExpectedConditions.invisibilityOfElementLocated(toastErrorElement)); 
-				 if(toastErrorMsg.contains("ERROR: agent_user is not paused - "))
-				 {
-					 Thread.sleep(3000);
-					 telePage.clickOnCallActionButton("Back");
-				  
-				  //Switch to dialer window
-				   chaildWindowHandle();
-					driver.navigate().refresh();
-					agentLoginController();
-					mainWindowHandle();
-					outboundPage.clickOnDialNextButton();
-					 }
-					 
-					 else
-					 {
-						 System.out.println("Call Connected :"+toastErrorMsg);
-					 }				 
-				 }
-	  
-	    	
-	  public void checkErrorToastForInflVef() throws InterruptedException
-	  { 
-		  OutboundTelecallingPage telePage = new OutboundTelecallingPage(driver);
-		  OutBoundTaskPage outboundPage =new OutBoundTaskPage(driver);
-		  By toastElement=By.xpath("//div[@class=\"Toastify\"]/div/div/div[1]/div[2]");
-		  WebDriverWait wait= new WebDriverWait(driver, Duration.ofSeconds(30));
-		  wait.until(ExpectedConditions.visibilityOfElementLocated(toastElement));
-			 String toastErrorMsg=driver.findElement(toastElement).getText();
-			
-			   System.out.println(toastErrorMsg);
-			   wait.until(ExpectedConditions.invisibilityOfElementLocated(toastElement)); 
-				 if(toastErrorMsg.contains("ERROR: agent_user is not paused - "))
-				 {
-					 Thread.sleep(3000);
-					 By popUpCrossLocator=By.xpath("//button[@class=\"btn btn-link p-0  btn btn-btn-link\"]/i");
-					WaitVisibliltyOfLocated(popUpCrossLocator);
-					driver.findElement(popUpCrossLocator).click();
-					telePage.clickOnCallActionButton("Back");
-				  
-				  //Switch to dialer window
-				   chaildWindowHandle();
-					driver.navigate().refresh();
-					agentLoginController();
-					mainWindowHandle();
-					outboundPage.clickOnDialNextButton();
-				 }
-	  }
-	
-	
+		OutBoundTaskPage outboundPage = new OutBoundTaskPage(driver);
+		By toastErrorElement = By.xpath("//div[@class=\"Toastify\"]/div/div/div[1]/div[2]");
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+		wait.until(ExpectedConditions.visibilityOfElementLocated(toastErrorElement));
+		String toastErrorMsg = driver.findElement(toastErrorElement).getText();
+
+		System.out.println(toastErrorMsg);
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(toastErrorElement));
+		if (toastErrorMsg.contains("ERROR: agent_user is not paused - ")) {
+			Thread.sleep(3000);
+			telePage.clickOnCallActionButton("Back");
+
+			// Switch to dialer window
+			chaildWindowHandle();
+			driver.navigate().refresh();
+			agentLoginController();
+			mainWindowHandle();
+			outboundPage.clickOnDialNextButton();
+		}
+
+		else {
+			System.out.println("Call Connected :" + toastErrorMsg);
+		}
+	}
+
+	public void checkErrorToastForInflVef() throws InterruptedException {
+		OutboundTelecallingPage telePage = new OutboundTelecallingPage(driver);
+		OutBoundTaskPage outboundPage = new OutBoundTaskPage(driver);
+		By toastElement = By.xpath("//div[@class=\"Toastify\"]/div/div/div[1]/div[2]");
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+		wait.until(ExpectedConditions.visibilityOfElementLocated(toastElement));
+		String toastErrorMsg = driver.findElement(toastElement).getText();
+
+		System.out.println(toastErrorMsg);
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(toastElement));
+		if (toastErrorMsg.contains("ERROR: agent_user is not paused - ")) {
+			Thread.sleep(3000);
+			By popUpCrossLocator = By.xpath("//button[@class=\"btn btn-link p-0  btn btn-btn-link\"]/i");
+			WaitVisibliltyOfLocated(popUpCrossLocator);
+			driver.findElement(popUpCrossLocator).click();
+			telePage.clickOnCallActionButton("Back");
+
+			// Switch to dialer window
+			chaildWindowHandle();
+			driver.navigate().refresh();
+			agentLoginController();
+			mainWindowHandle();
+			outboundPage.clickOnDialNextButton();
+		}
+	}
+
 }

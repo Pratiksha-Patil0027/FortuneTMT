@@ -154,7 +154,7 @@
 		 <version>2.22.2</version>
 		 <configuration>
 		   <suiteXmlFiles>
-		      <suiteXmlFile>src/test/xmlfiles/OutBoundTask.xml</suiteXmlFile>
+		      <suiteXmlFile>src/test/xmlfiles/login.xml</suiteXmlFile>
 		   </suiteXmlFiles>
 		 </configuration>
       </plugin>
